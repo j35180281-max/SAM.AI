@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Caption Generator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #22c55e;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .box {
+      margin-top: 20px;
+      padding: 20px;
+      background: #1e293b;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🤖 AI Caption Generator</h1>
+<p>Enter your topic and get captions</p>
+
+<textarea id="input" placeholder="e.g. love, attitude, sad"></textarea><br>
+<button onclick="generate()">Generate</button>
+
+<div class="box" id="output"></div>
+
+<script>
+function generate() {
+  let input = document.getElementById("input").value.toLowerCase();
+  let captions = [];
+
+  if(input.includes("love")) {
+    captions = ["Love is life ❤️", "Forever together 💑", "You + Me = ❤️"];
+  }
+  else if(input.includes("attitude")) {
+    captions = ["Born to rule 😎", "I am the vibe 🔥", "No limits 🚀"];
+  }
+  else if(input.includes("sad")) {
+    captions = ["Broken inside 💔", "Silent tears 😢", "Pain speaks"];
+  }
+  else {
+    captions = ["Stay awesome ✨", "Be yourself 💯", "Keep smiling 😊"];
+  }
+
+  let random = captions[Math.floor(Math.random() * captions.length)];
+  document.getElementById("output").innerText = random;
+}
+</script>
+
+</body>
+</html>
